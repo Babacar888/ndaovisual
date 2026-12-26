@@ -31,6 +31,10 @@ from .forms import (
 from .models import Candidature, Entreprise, Etudiant, Offre, Utilisateur
 
 
+class AccueilView(TemplateView):
+    template_name = "core/Accueil.html"
+
+
 # =========================================================================
 #  DECORATEURS DE PROTECTION PAR ROLE
 # =========================================================================
@@ -330,3 +334,23 @@ class EtudiantProfileUpdateView(LoginRequiredMixin, UpdateView):
 
     def get_object(self):
         return self.request.user.as_etudiant()
+
+def about(request):
+    return render(request, 'core/about.html')
+
+
+def contact(request):
+    if request.method == 'POST':
+     messages.success(request, "Merci ! Votre message a bien été envoyé.")
+     return redirect('contact')
+    return render(request, 'core/contact.html')
+
+def accueil(request):
+    dernieres_offres = Offre.objects.all().order_by('-id')[:3]
+    total_offres = Offre.objects.count()
+    total_entreprises = Entreprise.objects.count() if 'Entreprise' in dir() else 0
+    return render(request, 'core/accueil.html', {
+        'dernieres_offres': dernieres_offres,
+        'total_offres': total_offres,
+        'total_entreprises': total_entreprises,
+    })

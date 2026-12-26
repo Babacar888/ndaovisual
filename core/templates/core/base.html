@@ -38,6 +38,12 @@
         .hero-section{ background: linear-gradient(135deg, #0A2A4D 0%, #14406E 100%) !important; }
         .hero-section h1, .hero-section p{ color: white !important; }
         .bi{ color: var(--orange) !important; }
+        .site-footer .footer-logo { color: #fff !important; font-size: 1.4rem; }
+        .site-footer .footer-links { list-style: none !important; padding-left: 0 !important; }
+        .site-footer .footer-links a { color: #cbd5e1 !important; text-decoration: none !important; }
+        .site-footer .footer-links a:hover { color: var(--orange) !important; }
+        .site-footer .footer-social a { color: #fff !important; text-decoration: none !important; }
+        .footer-bottom { padding: 20px 0 !important; }
 </style>
     {% block extra_css %}{% endblock %}
 </head>
@@ -51,10 +57,20 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navMain">
-                <ul class="navbar-nav me-auto">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0" style="display:flex; flex-direction:row; gap:25px; align-items:center;">
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'core:offre_list' %}"><i class="bi bi-list-ul"></i> Offres</a>
+                        <a class="nav-link text-white" href="{% url 'core:Accueil' %}">Accueil</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'core:offre_list' %}">Offres</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'core:about' %}">À propos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'core:contact' %}">Contact</a>
+                    </li>
+                    </ul>
                     {% if user.is_authenticated and user.role == 'entreprise' %}
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'core:offre_create' %}"><i class="bi bi-plus-circle"></i> Publier une offre</a>
@@ -107,11 +123,54 @@
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="footer text-center">
-        <div class="container">
-            <p class="mb-0">© 2026 Sunugal Stage - Ton premier pas vers l'emploi | Créé par groupe 12 | Dakar, Sénégal</p>
+   <footer class="site-footer mt-5">
+  <div class="container py-5">
+    <div class="row g-4">
+
+      <div class="col-lg-4 col-md-6">
+        <h5 class="footer-logo">Sunugal Stage</h5>
+        <p class="footer-text">Ton premier pas vers l'emploi. Des stages et des emplois dans tout le Sénégal.</p>
+      </div>
+
+      <div class="col-lg-2 col-md-6">
+        <h6 class="footer-title">Navigation</h6>
+        <ul class="footer-links">
+            <li><a href="{% url 'core:Accueil' %}">Accueil</a></li>
+            <li><a href="{% url 'core:offre_list' %}">Offres</a></li>
+            <li><a href="{% url 'core:about' %}">À propos</a></li>
+            <li><a href="{% url 'core:contact' %}">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <h6 class="footer-title">Contact</h6>
+        <ul class="footer-links">
+          <li><i class="bi bi-geo-alt"></i> Dakar, Sénégal</li>
+          <li><i class="bi bi-envelope"></i> contact@sunugalstage.sn</li>
+          <li><i class="bi bi-telephone"></i> +221 77 329 08 14</li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <h6 class="footer-title">Suivez-nous</h6>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
         </div>
-    </footer>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <span>© {% now "Y" %} Sunugal Stage. Tous droits réservés.</span>
+      <span>Créé par le Groupe 12 · Dakar, Sénégal</span>
+    </div>
+  </div>
+</footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     {% block extra_js %}{% endblock %}

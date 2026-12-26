@@ -12,7 +12,8 @@ urlpatterns = [
     path("deconnexion/", views.DeconnexionView.as_view(), name="logout"),
 
     # Offres (publiques + CRUD)
-    path("", views.OffreListView.as_view(), name="offre_list"),
+    path("", views.AccueilView.as_view(), name="Accueil"),
+    path("offres/", views.OffreListView.as_view(), name="offre_list"),
     path("offres/<int:pk>/", views.OffreDetailView.as_view(), name="offre_detail"),
     path("offres/creer/", views.OffreCreateView.as_view(), name="offre_create"),
     path("offres/<int:pk>/modifier/", views.OffreUpdateView.as_view(), name="offre_update"),
@@ -24,8 +25,11 @@ urlpatterns = [
 
     # Tableaux de bord
     path("dashboard/", views.dashboard_redirect, name="dashboard"),
-   path("dashboard/etudiant/", views.EtudiantDashboardView.as_view(), name="dashboard_etudiant"),
+    path("dashboard/etudiant/", views.EtudiantDashboardView.as_view(), name="dashboard_etudiant"),
     path("dashboard/entreprise/", views.DashboardEntrepriseView.as_view(), name="dashboard_entreprise"),
     path("dashboard/admin/", views.DashboardAdminView.as_view(), name="dashboard_admin"),
     path('dashboard/etudiant/profil/', EtudiantProfileUpdateView.as_view(), name='etudiant_profil'),
+    path('a-propos/', views.about, name='about'),
+    path('contact/', views.contact, name='contact'),
+    path("", views.OffreListView.as_view(), name="accueil"),
 ]
